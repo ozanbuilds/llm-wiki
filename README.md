@@ -8,7 +8,7 @@ This is a **template**: clone it, personalise `CLAUDE.md`, delete the demo conte
 
 ## How It Works
 
-1. **`CLAUDE.md`** — the operations schema. Tells Claude Code who owns the vault, what the folder structure means, and exactly how to run each of the 6 core workflows (Ingest, Query, Lint, MOC Creation, Log Rotation, Promotion).
+1. **`CLAUDE.md`** — the operations schema. Tells Claude Code who owns the vault, what the folder structure means, and exactly how to run each of its workflows: 6 core ones (Ingest, Query, Lint, MOC Creation, Log Rotation, Promotion), an optional Notion sync, and a client project lifecycle.
 2. **Claude Code** — the AI operator. Opens the vault, reads `index.md` for navigation, and executes workflows on demand.
 3. **Obsidian** — the interface. Browse notes, explore the graph view, use Dataview queries, write in context.
 
@@ -31,13 +31,14 @@ what are the tradeoffs between REST and GraphQL?
 
 | Layer | What it ships |
 |---|---|
-| **Schema** | `CLAUDE.md` — 6 workflows with concrete steps and grep commands |
+| **Schema** | `CLAUDE.md` — 8 workflows (6 core + optional Notion sync + client lifecycle) with concrete steps and grep commands, plus a scope boundary for what belongs in the wiki |
 | **System Reference** | `Atlas 🧠/_System/misc/System Reference - How This Vault Works.md` — full human-readable spec of the system |
-| **Note Templates** | 9 templates in `Atlas 🧠/_System/templates/`: literature note, fleeting note, permanent note, snippet, project CLAUDE.md, 3 output types, Zotero integration |
+| **Note Templates** | 10 templates in `Atlas 🧠/_System/templates/`: literature note, fleeting note, permanent note, snippet, client page, project CLAUDE.md, 3 output types, Zotero integration |
 | **Worked Examples** | 6 step-by-step ingest walkthroughs in `Atlas 🧠/_System/misc/`: PDF, book, SDK/framework docs, certification, online course, video |
 | **Demo Content** | A self-contained Deep Work walkthrough (1 lit note → 1 concept page → 1 entity → 1 MOC + log entry). All marked `(demo)` for one-command removal |
 | **Scaffold** | All 6 domain folders, Entities sub-folders, 0-Map of Content (Topics/Books/Videos), two-stream Inbox (Fleeting Notes/ + Clippings/), Archive, Assets, Outputs — empty and ready |
-| **Repo hygiene** | `LICENSE` (MIT), `.gitignore`, `.github/` issue + PR templates, `CODE_OF_CONDUCT.md`, minimal `.obsidian/` pre-config |
+| **Other agents** | `AGENTS.md` points Codex, Cursor, GitHub Copilot and others at `CLAUDE.md` |
+| **Repo hygiene** | `LICENSE` (MIT), `.gitignore`, `.github/` issue + PR templates, `.mcp.json.example` (your real `.mcp.json` stays out of git), minimal `.obsidian/` pre-config |
 
 ---
 
@@ -69,13 +70,15 @@ Then open `log.md` and delete the single demo entry.
 
 ```
 ├── CLAUDE.md                        # Operations schema — Claude Code reads this first
+├── AGENTS.md                        # Points other agents (Codex, Cursor…) at CLAUDE.md
 ├── index.md                         # LLM navigation map (one-liner per page)
-├── log.md                           # Append-only operations record (rotates at 30 entries)
+├── log.md                           # Operations record, newest first (rotates at 30 entries)
 ├── How to use this vault.md         # Orientation page (read this in Obsidian first)
 ├── README.md / SETUP.md / etc.      # GitHub-facing docs
 │
 ├── .github/                         # Issue + PR templates
 ├── .obsidian/                       # Pre-config: Dataview + Templater registered
+├── .mcp.json.example                # Notion MCP config; copy to .mcp.json (gitignored)
 │
 ├── 00-Inbox/
 │   ├── Fleeting Notes/              # Your own jottings (deleted after ingest)
@@ -89,7 +92,7 @@ Then open `log.md` and delete the single demo entry.
 │   ├── 1-Literature Notes/          # Source-bound notes (books, courses, articles)
 │   ├── Entities/                    # Tools & Frameworks / Companies & Products / People
 │   ├── _System/
-│   │   ├── templates/               # 9 note templates
+│   │   ├── templates/               # 10 note templates
 │   │   └── misc/                    # 6 worked examples + System Reference
 │   ├── 💻 Product & Engineering/    # Permanent concept pages
 │   ├── 🎨 Brand & Identity/
@@ -98,7 +101,7 @@ Then open `log.md` and delete the single demo entry.
 │   ├── 🤝 Customer Success & Experience/  # Client overview pages (personalise)
 │   └── ⚙️ Operations & Admin/
 │
-├── Outputs/                         # Finished essays, posts, scripts
+├── Outputs/                         # Finished essays, posts, scripts; Clients/<Client>/ for client deliverables
 ├── Assets/                          # Raw source materials (PDFs, articles, data)
 └── Archive/                         # Superseded sources, archived clippings, rotated logs
 ```
@@ -156,6 +159,17 @@ name: my-skill
 description: What it does, and the phrases that should trigger it.
 ---
 ```
+
+---
+
+## Use It From Your Phone or Another Computer
+
+Claude Code can keep working on the vault when you're away from your desk. Both options need a paid Claude plan.
+
+- **Remote Control (nothing to set up).** Run `claude --remote-control` in the vault, or `/rc` inside a session, then carry on from the Claude mobile app or [claude.ai/code](https://claude.ai/code). The session keeps running on your own computer, so your files, `.mcp.json` and Notion connection all work as usual. Your computer has to stay awake. [Docs](https://code.claude.com/docs/en/remote-control).
+- **Cloud sessions (works with your computer off).** Push the vault to a **private** GitHub repo and start a session from the Code tab of the Claude app or claude.ai/code. It runs in a cloud machine that clones the repo, so only what is committed is there: `CLAUDE.md`, the skills and your notes. Your `.mcp.json` is not (it holds your token), so add Notion as a connector on claude.ai instead. Keep links and paths relative; the bundled skills already are. Remember that the whole repo is copied to that machine. [Docs](https://code.claude.com/docs/en/claude-code-on-the-web).
+
+To read and edit notes yourself on the phone, use Obsidian mobile with whichever sync you prefer.
 
 ---
 

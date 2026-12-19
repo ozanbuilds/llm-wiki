@@ -14,7 +14,7 @@ The human-readable design doc lives at:
 
 **[[System Reference - How This Vault Works]]** — `Atlas 🧠/_System/misc/System Reference - How This Vault Works.md`
 
-It covers: directory structure, the three note types (Fleeting / Literature / Concept), the 6 knowledge domains, the tag system, the 6 LLM workflows (Ingest, Query, Lint, MOC, Log Rotation, Promotion), Zotero / Readwise integration, and how to connect external code projects back to the vault.
+It covers: directory structure, the three note types (Fleeting / Literature / Concept), the 6 knowledge domains, the tag system, the LLM workflows (6 core: Ingest, Query, Lint, MOC, Log Rotation, Promotion; plus the optional Notion sync and the client project lifecycle), Zotero / Readwise integration, and how to connect external code projects back to the vault.
 
 ## The LLM's operational spec
 

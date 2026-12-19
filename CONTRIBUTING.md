@@ -6,7 +6,7 @@ Thank you for considering a contribution. This is a vault template — improveme
 
 ## What's In Scope
 
-- Improvements to `CLAUDE.md` workflows (Ingest, Query, Lint, MOC, Log Rotation, Promotion)
+- Improvements to `CLAUDE.md` workflows (Ingest, Query, Lint, MOC, Log Rotation, Promotion, Notion Sync, Client Lifecycle)
 - New or improved note templates in `Atlas 🧠/_System/templates/`
 - New or improved worked examples in `Atlas 🧠/_System/misc/`
 - Bug fixes: broken wikilinks, stale index entries, incorrect cross-references
