@@ -16,6 +16,24 @@ The owner is **[Your Name]**, a [your role — e.g. "solo founder", "software en
 ### Key principle
 Knowledge in `Atlas 🧠/` is **cross-project by default**. A concept page explains a universal principle. Venture/client tags mark where it has been specifically applied. When ingesting, ask: is this a general principle (goes in the domain) or a project-specific implementation (add the relevant tag)?
 
+### Scope boundary — decide what `Atlas 🧠/` is for
+The six domains hold knowledge that could inform your work. **Personal reference material (health, training, hobbies) has no home in `Atlas 🧠/` and should not be given one**; don't create a seventh domain for it. Route it instead:
+
+- **Reference material** (articles, videos, technique guides) → wherever you keep personal reference (e.g. a Notion *Resources* database), not the vault.
+- **Plans and deliverables** you write → a personal folder in `Outputs/` (e.g. `Outputs/Personal/`).
+- **Actions** → your task system.
+
+The test is whether the knowledge would ever inform a project or client. Swim drills never will; a lesson about how you sustain a habit might, and that belongs in `⚙️ Operations & Admin`.
+
+**Capture rule — route saved links by subject, not by whichever app is open.**
+
+| What you saved | Where it goes |
+|---|---|
+| Work or technical reading | Obsidian Webclipper → `00-Inbox/Clippings/` → ingested into `Atlas 🧠/` (Workflow 1) |
+| Personal reading (health, philosophy, hobbies) | your personal reference store |
+
+Mixing the two paths is what makes two systems feel tangled. When an item's real home turns out to be elsewhere, **archive the vault copy to `Archive/Clippings/` rather than deleting it**: a bookmark elsewhere is usually just a URL, and the clipping holds the full text.
+
 ## Directory Rules
 
 1. **Raw Sources (`Assets/` and external paths):** Immutable. Read from them, never modify them. PDFs do **not** need to be inside the vault — point to external paths (e.g. `~/Zotero/storage/`) when ingesting large files to keep the vault lean. Sub-structure of `Assets/`:
