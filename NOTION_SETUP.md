@@ -95,3 +95,24 @@ Pipeline). If your Notion workspace uses different database names or structures,
 the database IDs and field names in `CLAUDE.md` accordingly. The Workflow 7 procedure
 in `CLAUDE.md` is the authoritative spec for how Claude interacts with Notion — edit it
 to match your setup.
+
+---
+
+## Troubleshooting
+
+Most "Claude can't see my database" problems come from four things.
+
+**1. Connections are per database and are not inherited.** Sharing a parent page with the integration grants nothing to the databases beneath it. Connect each database itself (open it as a full page → `•••` → *Connections*). A database inside an unshared page still works once it's connected directly.
+
+**2. An empty search proves nothing.** The integration only sees what's connected to it, and search silently returns nothing for the rest, so an unconnected database looks exactly like one that doesn't exist. Before concluding something is missing, check its connection or paste the page link to Claude.
+
+**3. Several IDs look plausible; only one is the database.**
+- A page that *contains* a database (a wrapper page) has its own ID.
+- The database block on that page has another. Using it returns an error like *"does not contain any data sources accessible by this API bot"*.
+- The ID you want is the database's own. Open the database as a full page and copy the 32-character string from the URL. The `?v=` part is a *view*, not the database. You can also read it off a relation property that points at that database from another database.
+
+**4. Two error signatures mean different things.**
+- *"does not contain any data sources accessible…"*: the object is visible but its rows aren't (usually only the page is connected, or you used the block ID).
+- A plain **404**: not visible at all (not connected, or a wrong ID).
+
+Access can also go backwards: removing a page-level connection while adding database-level ones can turn pages that used to work into 404s. After changing connections, re-test a page you know.

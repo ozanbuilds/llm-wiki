@@ -163,7 +163,7 @@ When asked to "promote [lit note]" or "extract concept pages from [lit note]":
 Notion is the team execution layer. The vault is the solo thinking layer. Only push *actions*
 (tasks, projects, pipeline cards) to Notion — never knowledge or concept pages.
 
-Fill in your database IDs after completing `NOTION_SETUP.md`:
+Fill in your database IDs after completing `NOTION_SETUP.md`. If a database seems invisible or a search comes back empty, see its *Troubleshooting* section before concluding it doesn't exist:
 
 | Database | ID | Use |
 |---|---|---|
@@ -197,7 +197,7 @@ prompt tied to a specific hat.
    - If ambiguous (multiple partial matches) → present candidates, ask user to pick.
 4. Create Notion records via MCP:
    - **Task**: title, Area link, Project link (resolved above), Obsidian Link, Status = "To Do"
-   - **Content Pipeline**: title, type (Blog/Thread/Video/etc.), hat/domain, Obsidian Link, Status = "Idea"
+   - **Content Pipeline**: title, type (Blog/Thread/Video/etc.), channel, hat/domain, Obsidian Link, Status = "Idea". **One card per platform post:** the same idea on LinkedIn and on X is two cards, so each can be scheduled and tracked; link a repurposed post to its source card if your database has a parent relation
 5. Return the Notion record URLs so the user can share with the team.
 6. Add an entry at the top of `log.md`.
 

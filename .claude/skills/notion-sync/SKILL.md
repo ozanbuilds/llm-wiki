@@ -25,6 +25,6 @@ Follow Workflow 7 in `CLAUDE.md` exactly. Summary:
    - Ambiguous → present options, ask user to pick.
 3. Create Notion records:
    - Task: title, Area link, Project link, Obsidian Link, Status = "To Do"
-   - Content Pipeline card: title, type, hat/domain, Obsidian Link, Status = "Idea"
+   - Content Pipeline card: title, type, channel, hat/domain, Obsidian Link, Status = "Idea" (one card per platform post)
 4. Return Notion record URLs.
 5. Append to `log.md`.
