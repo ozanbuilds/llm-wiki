@@ -61,7 +61,7 @@ The owner is **[Your Name]**, a [your role] operating across [your context].
 | `#client/acme`  | Acme Inc| What they do                 |
 ```
 
-Keep all **workflows** (Ingest, Query, Lint, MOC, Log Rotation, Promotion) exactly as-is — they are fully generic.
+Keep all **workflows** (Ingest, Query, Lint, MOC, Log Rotation, Promotion, and the optional Notion Sync and Client Lifecycle) exactly as-is — they are fully generic.
 
 **Tag convention:** the slug in each row (e.g. `myapp`) is used consistently across every note. A note tagged `#project/myapp` is understood by Claude Code as specific to that project.
 
@@ -72,7 +72,7 @@ Keep all **workflows** (Ingest, Query, Lint, MOC, Log Rotation, Promotion) exact
 Replace the placeholder entries in:
 
 - `📈 Business & Growth` → add wikilinks to your project / venture overview pages
-- `🤝 Customer Success & Experience` → add wikilinks to your client pages
+- `🤝 Customer Success & Experience` → add wikilinks to your client pages (create each from `Client Page Template`; Workflow 8 in `CLAUDE.md` covers the whole engagement, from intake to close)
 
 To create a project overview page:
 

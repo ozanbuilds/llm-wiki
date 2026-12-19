@@ -254,7 +254,7 @@ The slug after the `/` is what you'll type in every `## My Take` so make it shor
 
 ### Onboarding a new project or client
 1. Add their tag to `CLAUDE.md` (About This Vault → Projects table)
-2. Create an overview page in the appropriate domain (e.g. `📈 Business & Growth/` for a venture, `🤝 Customer Success & Experience/` for a client)
+2. Create an overview page in the appropriate domain (e.g. `📈 Business & Growth/` for a venture, `🤝 Customer Success & Experience/` for a client — clients use the `Client Page Template` and follow Workflow 8, below)
 3. Drop any briefs or specs into `Assets/raw/pdfs/`
 4. Say "ingest [brief]" to create a literature note from it
 
@@ -272,6 +272,9 @@ A lesson from one project automatically benefits all future projects:
 3. LLM processes it → updates the relevant concept page
 4. Tag with `#project/myapp` in `## My Take`
 5. Next project with the same problem: the solution is already in the vault
+
+### Client engagements (Workflow 8)
+Client work has its own lifecycle in `CLAUDE.md` (§Client Work → Workflow 8): **intake** (tag, client page from the template, `Outputs/Clients/<Client>/`), **delivery** (deliverables in that folder; decisions as rows in the page's `## Key Decisions`), **lesson capture** (each client surprise is split: the general lesson becomes a concept page, the client-specific detail a bullet in `## Gotchas & Lessons`), **cross-client synthesis** (a lesson seen on a second client becomes a delivery pattern) and **close** (client pages are never archived). Money never goes on the client page.
 
 ### Project vs knowledge
 - Active project management (tasks, timelines, deliverables) → **Notion**

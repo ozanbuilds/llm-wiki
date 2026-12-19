@@ -11,6 +11,7 @@ The owner is **[Your Name]**, a [your role — e.g. "solo founder", "software en
 | Tag | Name | Description |
 |---|---|---|
 | `#project/myapp` | My App | One-line description of what it does |
+| `#client/acme` | Acme Inc | A client: what they do (see Workflow 8) |
 
 ### Key principle
 Knowledge in `Atlas 🧠/` is **cross-project by default**. A concept page explains a universal principle. Venture/client tags mark where it has been specifically applied. When ingesting, ask: is this a general principle (goes in the domain) or a project-specific implementation (add the relevant tag)?
@@ -56,7 +57,7 @@ Knowledge in `Atlas 🧠/` is **cross-project by default**. A concept page expla
    - **Fleeting notes** (own rough jottings, scratch thinking) → **delete** — value fully transferred into the vault.
    - **Clippings / saved articles** (from `00-Inbox/Clippings/`, tagged `#clippings`, sourced from a URL, or externally authored) → **archive** to `Archive/Clippings/` — original wording and source metadata retain independent reference value.
    - **Roadmaps, reference docs, or structured files you authored** → **archive** to an appropriate `Archive/` subfolder.
-7. **Outputs (`Outputs/`):** Final deliverables (essays, scripts, reports). Do not treat these as wiki source material.
+7. **Outputs (`Outputs/`):** Final deliverables (essays, scripts, reports). Do not treat these as wiki source material. **Client deliverables go in `Outputs/Clients/<Client>/`**, one folder per client, linked from that client's `## Deliverables` section (Workflow 8).
 
 ## Core Workflows
 
@@ -181,3 +182,36 @@ prompt tied to a specific hat.
    - **Content Pipeline**: title, type (Blog/Thread/Video/etc.), hat/domain, Obsidian Link, Status = "Idea"
 5. Return the Notion record URLs so the user can share with the team.
 6. Add an entry at the top of `log.md`.
+
+---
+
+## Client Work
+
+*Skip this section if you don't do client or volunteer work.*
+
+### Workflow 8 — Client Project Lifecycle
+
+How client (or volunteer) engagements move through the vault. Triggered by "onboard a new client", "log a client lesson", "what did we learn from [client]", or any client-scoped ingest.
+
+The client page in `Atlas 🧠/🤝 Customer Success & Experience/` is a **hub, not a container**: it holds engagement state and links outward to deliverables, decisions and concept pages.
+
+**Stage 1 — Intake (new client).**
+1. Add the client's tag (`#client/<slug>`) to the Projects table under *About This Vault*.
+2. Create the page from `Atlas 🧠/_System/templates/Client Page Template.md`.
+3. Create `Outputs/Clients/<Client>/`.
+4. Add the page to `index.md` (🤝 section) and, if you keep one, to your business overview page in `📈 Business & Growth/` under `## Key Clients`.
+5. *(Optional, with Notion)* push the project and its first tasks via Workflow 7.
+
+**Stage 2 — Delivery.** Deliverables (roadmaps, specs, audits, status docs) go in `Outputs/Clients/<Client>/`, tagged `client/<slug>`, and are linked from the page's `## Deliverables`. Universal method pages stay in `Atlas 🧠/`; a client instance **names the universal page it instantiates** (e.g. `Testing Roadmap` → `Testing Roadmap - <Client>`). Scope or commercial changes → `## Engagement`. Architectural or product calls → one row in `## Key Decisions`.
+
+**Stage 3 — Lesson capture (the flywheel).** Client bugs, surprises and feedback land in `00-Inbox/`. Processing **splits each note in two**:
+- the **general** lesson → a concept page in the relevant `Atlas 🧠/` domain (create or enrich);
+- the **client-specific** detail → a bullet under that client's `## Gotchas & Lessons`, linking the concept page.
+
+Tag the application `#client/<slug>`. Dispose of the source per Directory Rule 6. This is the step that makes client work compound instead of evaporating: the next client with the same problem gets the answer for free.
+
+**Stage 4 — Cross-client synthesis.** When the same lesson appears on a **second** client, record it on your business overview page under `## Lessons` as a delivery pattern, linked to its concept page. Keep that section evidence-backed, not aspirational.
+
+**Stage 5 — Close / dormant.** Set `engagement_status`, write a closing note under `## Gotchas & Lessons`, and close the project in your task system. **Never archive a client page**: it is the reference for the next similar client.
+
+**Commercial rule:** engagement *state* lives on the client page (status, start, scope boundary, change policy). *Money* does not: rates, retainer values and invoice figures stay in your accounting or task system.
