@@ -65,7 +65,7 @@ When asked to ingest a new source or process an inbox note:
 - Read the source. This may be a file inside the vault, a Zotero annotation export (`Assets/zotero_annotations/`), or an external file path (e.g. `~/Zotero/storage/.../file.pdf`). **Prefer ingesting annotation exports over raw PDFs** — they reflect what the owner found important.
 - Create a Literature Note (if external media) or integrate the knowledge directly into the relevant `Atlas 🧠/` domain folder. If a literature note for this source already exists, update it rather than creating a duplicate.
 - Update existing concept pages if the new source adds detail, context, or contradictions. If you significantly expand an existing concept page (adding ≥1 new H2 section or substantially rewriting scope), also update its one-liner in `index.md` to reflect the current content.
-- Append a timestamped entry to `log.md`.
+- Add a timestamped entry at the **top** of `log.md` (newest first, just below the header).
 - Update `index.md` with a link and a one-line summary of any new pages created.
 - **Update the relevant Topic MOC** in `Atlas 🧠/0-Map of Content/Topics/` if one exists for the topic. If the topic now has ≥ ~4 concept pages or lit notes and no MOC exists, create one (see Workflow #4).
 - **Dispose of the source file:** delete fleeting notes (own rough jottings); move clippings/saved articles (`#clippings` tag or external URL source) to `Archive/Clippings/`; move authored reference docs to an appropriate `Archive/` subfolder.
@@ -104,9 +104,12 @@ When asked to "create an MOC for [topic]" or when a topic crosses the ~4-page th
 ### 5. Log Rotation Workflow
 When `log.md` exceeds 30 entries (check with `grep -c "^## \[" log.md`):
 
-- Copy the oldest entries (everything beyond the newest 30) into `Archive/archived-logs.md`, appending below any existing content there. Preserve the exact entry text.
-- Remove those same entries from `log.md`, keeping the header (first 5 lines) and the newest 30 entries.
-- Append a rotation entry to `log.md`: `## [YYYY-MM-DD] maintenance | Log rotation. Moved N oldest entries to Archive/archived-logs.md. Active log reset to 30 entries.`
+- **First, confirm the file is in strict newest-first order.** `grep -o "^## \[[0-9-]*\]" log.md | uniq -c` should show dates descending. Logs drift: an entry appended at the bottom instead of the top puts the *newest* material at the end, and rotating a drifted file archives the wrong entries. If it has drifted, re-sort by date descending (stable within a date, since entries carry no timestamps and their order within a day is unknowable) and check that the set of entries is unchanged before cutting.
+- **Oldest and newest mean by date, not by position.** Split so the newest 30 entries stay.
+- Copy the older entries into `Archive/archived-logs.md`, appending them **oldest-first** below any existing content (that file is ascending: newest batch at the bottom). Preserve the exact entry text.
+- Remove those same entries from `log.md`, keeping everything above the first `## [` heading (the header block) and the newest 30 entries.
+- Add the rotation entry at the **top** of `log.md` (it is newest-first): `## [YYYY-MM-DD] maintenance | Log rotation. Moved N oldest entries (<newest moved> → <oldest moved>) to Archive/archived-logs.md. Active log reset to 30 entries.` The file then has 31 `## [` headings: 30 entries plus this marker.
+- **Verify before finishing:** every moved entry appears verbatim in the archive, and `log entries + archive entries` is conserved (+1 for the marker). Report both counts.
 
 ### 6. Promotion Workflow
 When asked to "promote [lit note]" or "extract concept pages from [lit note]":
@@ -119,14 +122,14 @@ When asked to "promote [lit note]" or "extract concept pages from [lit note]":
 - Add a `promotes:` field to the lit note's frontmatter listing the concept pages created or updated (e.g. `promotes: ["Branch Coverage", "Test Design Techniques"]`). The lit note itself is **not deleted** — it remains as the source record.
 - Update `index.md` for any newly created concept pages.
 - Update the relevant Topic MOC.
-- Append a log entry: `## [YYYY-MM-DD] promote | Promoted [N] concept pages from [lit note title]: [list].`
+- Add a log entry at the top of `log.md`: `## [YYYY-MM-DD] promote | Promoted [N] concept pages from [lit note title]: [list].`
 
 ## Conventions
 
 - Use `[[WikiLinks]]` for all internal references.
 - Every new page should have a `tags:` frontmatter property with at least one domain tag.
 - Prefer updating existing pages over creating new ones when the concept already exists.
-- Log format: `## [YYYY-MM-DD] action | Description`
+- Log format: `## [YYYY-MM-DD] action | Description`. `log.md` is **newest-first**: every new entry goes at the top, below the header.
 - `source:` field values: `ai` (LLM wrote it), `human` (owner wrote it), `collab` (LLM drafted, owner significantly edited — mainly for `Outputs/`).
 - Outputs in `Outputs/` can be written by the LLM, the owner, or both. When asked to draft an output, pull from existing concept pages in `Atlas 🧠/` and set `source: ai`. The owner edits and changes source to `collab` or `human` as appropriate.
 
@@ -177,4 +180,4 @@ prompt tied to a specific hat.
    - **Task**: title, Area link, Project link (resolved above), Obsidian Link, Status = "To Do"
    - **Content Pipeline**: title, type (Blog/Thread/Video/etc.), hat/domain, Obsidian Link, Status = "Idea"
 5. Return the Notion record URLs so the user can share with the team.
-6. Append to `log.md`.
+6. Add an entry at the top of `log.md`.

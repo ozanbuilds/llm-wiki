@@ -1,6 +1,6 @@
 # LLM Operations Log
 
-Append-only record of LLM operations (ingests, queries, linting).
+Record of LLM operations (ingests, queries, linting), **newest first**: add each entry at the top, below this header. Entries are never edited, only rotated.
 Format: `## [YYYY-MM-DD] action | Description`
 Older entries (> 30): see [Archive/archived-logs.md](Archive/archived-logs.md).
 

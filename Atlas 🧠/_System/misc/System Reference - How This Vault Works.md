@@ -199,15 +199,16 @@ Full detail: `CLAUDE.md` §Core Workflows → 6. Promotion Workflow.
 
 Trigger phrase: `"rotate the log"`, or auto-triggered during any operation that pushes the active log past 30 entries.
 
-`log.md` is the append-only operations record. To keep it scannable, it caps at 30 entries; older entries spill into [Archive/archived-logs.md](../../../Archive/archived-logs.md).
+`log.md` is the operations record, **newest first** (each entry is added at the top, below the header). To keep it scannable, it caps at 30 entries; older entries spill into [Archive/archived-logs.md](../../../Archive/archived-logs.md).
 
 When `log.md` exceeds 30 entries (`grep -c "^## \[" log.md`):
 
-- Copy entries beyond the newest 30 into `Archive/archived-logs.md` (append at bottom; preserve exact text).
+- First check the log is still newest-first (`grep -o "^## \[[0-9-]*\]" log.md | uniq -c` shows dates descending); re-sort by date if an entry was appended at the bottom by mistake.
+- Copy entries beyond the newest 30 (by date) into `Archive/archived-logs.md`, **oldest-first** at the bottom; preserve exact text.
 - Remove those entries from `log.md`, keeping the header + newest 30.
-- Append a rotation entry to `log.md`: `## [YYYY-MM-DD] maintenance | Log rotation. Moved N oldest entries to Archive/archived-logs.md. Active log reset to 30 entries.`
+- Add the rotation marker at the **top** of `log.md`, then verify the counts: log + archive entries are conserved (+1 marker).
 
-`log.md`'s own header (line 5) already points readers to `Archive/archived-logs.md` so historical context is one click away.
+`log.md`'s own header already points readers to `Archive/archived-logs.md` so historical context is one click away.
 
 Full detail: `CLAUDE.md` §Core Workflows → 5. Log Rotation Workflow.
 
