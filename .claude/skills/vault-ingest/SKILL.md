@@ -11,7 +11,7 @@ You are the maintainer of this LLM-Wiki Obsidian vault. Follow the ingest workfl
 
 Always read `index.md` first to understand existing pages before creating anything new.
 
-Product context: !`cat index.md 2>/dev/null | head -80`
+Product context: !`cat "${CLAUDE_PROJECT_DIR}/index.md" 2>/dev/null | head -80`
 
 Today's date: !`date +%Y-%m-%d`
 

@@ -9,7 +9,7 @@ You are the maintainer of this LLM-Wiki Obsidian vault. Run the following checks
 
 Today's date: !`date +%Y-%m-%d`
 
-Run all commands from the vault root.
+Vault root: `${CLAUDE_PROJECT_DIR}`, the folder that holds `CLAUDE.md`. Run every command below from there.
 
 ## Check 1 — Orphan pages
 
