@@ -64,7 +64,7 @@ cp .mcp.json.example .mcp.json
 }
 ```
 
-> `.mcp.json` is listed in `.gitignore` and the repo only ships `.mcp.json.example`, so your token stays out of git. Never paste a real token into `.mcp.json.example`. If you cloned a version before 1.2.0, `.mcp.json` was tracked: run `git rm --cached .mcp.json` before committing, and rotate the token if it was ever pushed.
+> `.mcp.json` is listed in `.gitignore` and the repo only ships `.mcp.json.example`, so your token stays out of git. Never paste a real token into `.mcp.json.example`. If you cloned a version before 1.2.0, `.mcp.json` was tracked: follow the upgrade note under 1.2.0 in `CHANGELOG.md`, and rotate the token if it was ever pushed.
 
 ---
 

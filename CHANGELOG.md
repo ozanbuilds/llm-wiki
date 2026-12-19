@@ -6,6 +6,30 @@ Format: `## [version] — YYYY-MM-DD`
 
 ---
 
+## [1.2.0] — 2026-12-19
+
+Improvements proven in the maintainer's own vault since July, made generic.
+
+### Fixed
+- **Log rotation no longer archives the wrong entries.** `log.md` is now explicitly newest-first: Ingest, Promotion and Notion Sync add each entry at the top. The Log Rotation Workflow checks the order before cutting, splits by date rather than position, archives oldest-first and verifies the entry counts. Before, the template said to *append* entries and never said which end was newest, so logs drifted.
+- **Your Notion token stays out of git.** `.mcp.json` was tracked even though `NOTION_SETUP.md` said it was gitignored, so a pasted token could be committed. The repo now ships `.mcp.json.example` and ignores `.mcp.json`. **Upgrading from 1.1.0 with a token in `.mcp.json`:** copy the file somewhere safe, discard your local change (`git checkout -- .mcp.json`), pull, then copy it back to `.mcp.json` (now ignored). If it was ever pushed, rotate the token.
+- `/vault-ingest` and `/vault-lint` resolve the vault root with `${CLAUDE_PROJECT_DIR}`, so they behave the same from any working directory and in cloud sessions.
+- The README, and the 1.0.0 notes below, listed a `CODE_OF_CONDUCT.md` that was never included. The README no longer claims it.
+
+### Added
+- **Workflow 8 — Client Project Lifecycle** (`CLAUDE.md` → *Client Work*): one hub page per client from intake to close, deliverables in `Outputs/Clients/<Client>/`, decisions as rows on the page, each client surprise split into a general concept page and a client-specific gotcha, cross-client patterns, and a rule that money never goes on the page.
+- **Client Page Template** (`Atlas 🧠/_System/templates/`, now 10 templates) and the `Outputs/Clients/` folder.
+- **Scope boundary and capture rule** in `CLAUDE.md`: what belongs in `Atlas 🧠/`, where personal reference goes instead, and routing saved links by subject.
+- **Notion troubleshooting** in `NOTION_SETUP.md`: per-database connections, empty searches, the right database ID, and the two error signatures.
+- **`AGENTS.md`**, so Codex, Cursor, GitHub Copilot and other agents find `CLAUDE.md`.
+- README sections *Use It From Your Phone or Another Computer* (Remote Control and cloud sessions) and *Works With Other Agents*.
+
+### Changed
+- Workflow 7 and `/notion-sync`: one Content Pipeline card per platform post, with a channel field.
+- The Projects table shows an example client row; the System Reference, `SETUP.md`, `CONTRIBUTING.md` and *How to use this vault* describe the new workflows.
+
+---
+
 ## [1.1.0] — 2026-07-12
 
 ### Skills (`.claude/skills/`)
