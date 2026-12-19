@@ -159,6 +159,12 @@ description: What it does, and the phrases that should trigger it.
 
 ---
 
+## Works With Other Agents
+
+The vault is built for Claude Code, but nothing in it depends on one vendor: the workflows are plain markdown instructions. [`AGENTS.md`](AGENTS.md), the file Codex, Cursor, GitHub Copilot and many other agents read first, points them at `CLAUDE.md`. Two things stay Claude Code only: the `/vault-*` slash commands (ask for the workflow in plain English instead) and the bundled Notion MCP config.
+
+---
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Schema improvements, new templates, new worked examples, and generic concept pages are welcome.
