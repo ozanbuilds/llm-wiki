@@ -42,9 +42,13 @@ https://www.notion.so/<workspace>/<DATABASE_ID>?v=...
 
 ---
 
-## Step 4 — Add your token to `.mcp.json`
+## Step 4 — Create `.mcp.json` with your token
 
-Open `.mcp.json` at the vault root and replace `<NOTION_TOKEN>` with your token:
+Copy the example file, then open `.mcp.json` at the vault root and replace `<NOTION_TOKEN>` with your token:
+
+```bash
+cp .mcp.json.example .mcp.json
+```
 
 ```json
 {
@@ -60,7 +64,7 @@ Open `.mcp.json` at the vault root and replace `<NOTION_TOKEN>` with your token:
 }
 ```
 
-> `.mcp.json` is gitignored — your token will never be committed.
+> `.mcp.json` is listed in `.gitignore` and the repo only ships `.mcp.json.example`, so your token stays out of git. Never paste a real token into `.mcp.json.example`. If you cloned a version before 1.2.0, `.mcp.json` was tracked: run `git rm --cached .mcp.json` before committing, and rotate the token if it was ever pushed.
 
 ---
 

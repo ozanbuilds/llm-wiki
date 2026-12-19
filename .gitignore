@@ -27,8 +27,9 @@ desktop.ini
 *.pem
 *.key
 
-# Notion MCP — token lives in .mcp.json; never commit it with a real token
-# The placeholder <NOTION_TOKEN> is safe to commit; replace it locally only
+# Notion MCP — your real token lives in .mcp.json, which must never be committed.
+# The repo ships .mcp.json.example (placeholder only); copy it to .mcp.json locally.
+.mcp.json
 # If you use a separate secrets file, add it here:
 .notion_token
 
